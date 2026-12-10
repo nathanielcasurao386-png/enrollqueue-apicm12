@@ -3,7 +3,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { findSubject, reserveSlot } = require('../api');
+const { findSubject, reserveSlot } = require('./api');
 
 test('findSubject returns the subject when the code exists', () => {
   const subject = findSubject('ITS120P');
@@ -18,3 +18,7 @@ test('findSubject returns null when the code does not exist', () => {
 // TODO (Part C): add a third test.
 // Reserving a slot in a subject that is full must return status 409.
 // ITS121P has 0 slots. Use reserveSlot and check the status.
+test('reserveSlot returns 409 when subject has 0 slots', () => {
+  const result = reserveSlot('ITS121P');
+  assert.strictEqual(result.status, 409);
+});
