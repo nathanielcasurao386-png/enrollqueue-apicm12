@@ -27,7 +27,7 @@ function reserveSlot(code) {
   if (!subject) {
     return { status: 404, message: 'Subject not found' };
   }
-  if (subject.slots < 0) {
+  if (subject.slots == 0) {
     return { status: 409, message: 'No slots left' };
   }
 
